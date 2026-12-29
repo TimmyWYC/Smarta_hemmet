@@ -58,28 +58,24 @@
                 // TODO: Kontrollera typen och casta.
                 // Anropa rätt metod för att skriva ut energiförbrukningen.
 
-                if (device is Washer)
+                if (device is Washer washer)
                 {
-                    Washer washer = (Washer)device;
                     washer.PrintWashEnergy();
                 }
 
-                if (device is Refrigerator)
+                if (device is Refrigerator refrigerator)
                 {
-                    Refrigerator refrigerator = (Refrigerator)device;
                     refrigerator.PrintCoolingEnergy();
                 }
 
-                if (device is Oven)
+                if (device is Oven oven)
                 {
-                    Oven washer = (Oven)device;
-                    washer.PrintHeatingEnergy();
+                    oven.PrintHeatingEnergy();
                 }
 
-                if (device is RobotVacuum)
+                if (device is RobotVacuum robotVacuum)
                 {
-                    RobotVacuum washer = (RobotVacuum)device;
-                    washer.PrintCleaningEnergy();
+                    robotVacuum.PrintCleaningEnergy();
                 }
             }
         }
