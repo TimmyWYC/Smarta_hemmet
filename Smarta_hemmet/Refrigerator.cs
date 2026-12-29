@@ -12,17 +12,17 @@
             this.temperature = temperature;
         }
 
-        public static void PrintCoolingEnergy()
+        public void PrintCoolingEnergy()
         {
             Console.WriteLine("Refrigerator: PrintCoolingEnergy");
         }
 
-        public static void StartCooling()
+        public void StartCooling()
         {
             Console.WriteLine("Refrigerator: StartCooling");
         }
 
-        public static void StopCooling()
+        public void StopCooling()
         {
             Console.WriteLine("Refrigerator: StopCooling");
         }
