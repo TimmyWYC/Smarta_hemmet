@@ -10,7 +10,7 @@
             devices.Add(new Refrigerator("Samsung", 4));
             devices.Add(new Oven("Electrolux", 250));
             devices.Add(new RobotVacuum("Xiaomi", 80));
-
+            devices.Add(new CoffeeMachine("Moccamaster", 6));
 
             RunMorningRoutine(devices);
             Console.WriteLine();
@@ -38,16 +38,23 @@
 
                 if (device is Oven)
                 {
-                    Oven washer = (Oven)device;
-                    washer.StartHeating();
-                    washer.StopHeating();
+                    Oven oven = (Oven)device;
+                    oven.StartHeating();
+                    oven.StopHeating();
                 }
 
                 if (device is RobotVacuum)
                 {
-                    RobotVacuum washer = (RobotVacuum)device;
-                    washer.StartCleaning();
-                    washer.StopCleaning();
+                    RobotVacuum robotVacuum = (RobotVacuum)device;
+                    robotVacuum.StartCleaning();
+                    robotVacuum.StopCleaning();
+                }
+
+                if (device is CoffeeMachine)
+                {
+                    CoffeeMachine coffeeMachine = (CoffeeMachine)device;
+                    coffeeMachine.StartBrewing();
+                    coffeeMachine.StopBrewing();
                 }
             }
         }
@@ -76,6 +83,11 @@
                 if (device is RobotVacuum robotVacuum)
                 {
                     robotVacuum.PrintCleaningEnergy();
+                }
+
+                if (device is CoffeeMachine coffeeMachine)
+                {
+                    coffeeMachine.PrintBrewingEnergy();
                 }
             }
         }
