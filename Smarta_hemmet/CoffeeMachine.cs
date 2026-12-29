@@ -1,29 +1,28 @@
 ﻿namespace Smarta_hemmet
 {
-    internal class CoffeeMachine
+    internal class CoffeeMachine : Appliance
     {
-        private string brand;
-        private int cupsPerBrew;
-        private decimal energyConsumption = 0.3m;
-
-        public CoffeeMachine(string brand, int cupsPerBrew)
+        public decimal CapacityKg { get; }
+        public CoffeeMachine(string brand, string room, decimal capacityKg)
+            : base(brand, room)
         {
-            this.brand = brand;
-            this.cupsPerBrew = cupsPerBrew;
+            CapacityKg = capacityKg;
         }
-        public void PrintBrewingEnergy()
+        public override double GetDailyEnergyUsage()
         {
-            Console.WriteLine("CoffeeMachine: PrintBrewingEnergy");
+            return (double)CapacityKg;
         }
 
-        public void StartBrewing()
+        public override void TurnOn()
         {
-            Console.WriteLine("CoffeeMachine: StartBrewing");
+            base.TurnOn();
+            Console.WriteLine($"{Brand} CoffeeMachine starts a brewing program.");
         }
 
-        public void StopBrewing()
+        public override void TurnOff()
         {
-            Console.WriteLine("CoffeeMachine: StopBrewing");
+            base.TurnOff();
+            Console.WriteLine($"{Brand} CoffeeMachine Stopped brewing program");
         }
     }
 }

@@ -37,6 +37,8 @@ RunMorningRoutine och ReportAllEnergy för jag måste kolla om det är en kaffeb
 **Räckte det att byta namn på metoderna?** Vad trodde du? Vad sa kompilatorn om den gemensamma loopen och varför?
 
 _Mitt svar_
+object does not contain a definition of TurnOn/TurnOff....
+compiler ser fortfarande bara object och object har ingen TurnOn/TurnOff
 
 - [ ] Jag har återställt den fungerande loopen och gjort en commit i Git som jag kan gå tillbaka till i del 7.
 
@@ -45,25 +47,31 @@ _Mitt svar_
 **Vad hör hemma i `Appliance`?** Ge ett exempel på något som alla apparater har gemensamt och något som hör till en viss apparat.
 
 _Mitt svar_
+Av och på 
 
 **Vad hände när du försökte ändra `IsOn` direkt i `Main`?** Hur kan du ändra apparatens tillstånd via dess metoder?
 
 _Mitt svar_
+har inte tillgång till det
 
 ## Del 4 – Låt apparaterna ärva från Appliance
 
 **Vad gör `base(brand, room)` i konstruktorn?** Vad gör `base.TurnOn()` i startmetoden?
 
 _Mitt svar_
+base(brand, room) setter filed brand och room till objecten
+den anropar parent class method .TurnOn();
 
 | Test med en ny tvättmaskin | Min gissning före testet | Vad skrevs ut? | Värdet på `IsOn` efter start |
 | --- | --- | --- | --- |
-| Med `base.TurnOn()` | | | |
-| Utan `base.TurnOn()` | | | |
+| Med `base.TurnOn()` |1 |1 |1 |
+| Utan `base.TurnOn()` |0 |0 |0 |
 
 **Hur förklarar du resultatet?** Vilken metod kunde du ta bort från en subklass och ändå anropa? Var fanns koden som kördes?
 
 _Mitt svar_
+den anropar parent class method .TurnOn() och setter IsOn to true
+kan tabort GetInfo, TurnOn, TurnOff, GetDailyEnergyUsage för dem finns redan i bass classen.
 
 ## Del 5 – Använd en polymorf lista
 

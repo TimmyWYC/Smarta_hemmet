@@ -1,30 +1,34 @@
 ﻿namespace Smarta_hemmet
 {
-    internal class Washer
+    internal class Washer : Appliance
     {
-        private string brand;
-        private int capacityKg;
-        private decimal energyConsumption = 1.2m;
-
-        public Washer(string brand, int capacityKg)
+        public decimal CapacityKg { get; }
+        public Washer(string brand, string room, decimal capacityKg)
+            : base(brand, room)
         {
-            this.brand = brand;
-            this.capacityKg = capacityKg;
+            CapacityKg = capacityKg;
         }
 
-        public void PrintWashEnergy()
+        public override string GetInfo()
         {
-            Console.WriteLine("Washer: PrintWashEnergy");
+            return $"{base.GetInfo()}, capacity: {CapacityKg} kg";
         }
 
-        public void StartWash()
+        public override double GetDailyEnergyUsage()
         {
-            Console.WriteLine("Washer: StartWash");
+            return (double) CapacityKg;
         }
 
-        public void StopWash()
+        public override void TurnOn()
         {
-            Console.WriteLine("Washer: StopWash");
+            base.TurnOn();
+            Console.WriteLine($"{Brand} washer starts a washing program.");
+        }
+
+        public override void TurnOff()
+        {
+            base.TurnOff();
+            Console.WriteLine($"{Brand} Washer Stopped washing program");
         }
     }
 }

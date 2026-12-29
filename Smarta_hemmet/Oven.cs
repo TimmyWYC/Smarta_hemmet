@@ -1,30 +1,28 @@
 ﻿namespace Smarta_hemmet
 {
-    internal class Oven
+    internal class Oven : Appliance
     {
-        private string brand;
-        private int maxTemperature;
-        private decimal energyConsumption = 2.5m;
-
-        public Oven(string brand, int maxTemperature)
+        public decimal CapacityKg { get; }
+        public Oven(string brand, string room, decimal capacityKg)
+            : base(brand, room)
         {
-            this.brand = brand;
-            this.maxTemperature = maxTemperature;
+            CapacityKg = capacityKg;
+        }
+        public override double GetDailyEnergyUsage()
+        {
+            return (double)CapacityKg;
         }
 
-        public void PrintHeatingEnergy()
+        public override void TurnOn()
         {
-            Console.WriteLine("Oven: PrintHeatingEnergy");
+            base.TurnOn();
+            Console.WriteLine($"{Brand} Oven starts a heating program.");
         }
 
-        public void StartHeating()
+        public override void TurnOff()
         {
-            Console.WriteLine("Oven: StartHeating");
-        }
-
-        public void StopHeating()
-        {
-            Console.WriteLine("Oven: StopHeating");
+            base.TurnOff();
+            Console.WriteLine($"{Brand} Oven Stopped heatinf program");
         }
     }
 }

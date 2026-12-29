@@ -1,30 +1,34 @@
 ﻿namespace Smarta_hemmet
 {
-    internal class Refrigerator
+    internal class Refrigerator : Appliance
     {
-        private string brand;
-        private int temperature;
-        private decimal energyConsumption = 3.6m;
-
-        public Refrigerator(string brand, int temperature)
+        public decimal CapacityKg { get; }
+        public Refrigerator(string brand, string room, decimal capacityKg)
+            : base(brand, room)
         {
-            this.brand = brand;
-            this.temperature = temperature;
+            CapacityKg = capacityKg;
         }
 
-        public void PrintCoolingEnergy()
+        public override string GetInfo()
         {
-            Console.WriteLine("Refrigerator: PrintCoolingEnergy");
+            return $"{base.GetInfo()}, capacity: {CapacityKg} kg";
         }
 
-        public void StartCooling()
+        public override double GetDailyEnergyUsage()
         {
-            Console.WriteLine("Refrigerator: StartCooling");
+            return (double)CapacityKg;
         }
 
-        public void StopCooling()
+        public override void TurnOn()
         {
-            Console.WriteLine("Refrigerator: StopCooling");
+            base.TurnOn();
+            Console.WriteLine($"{Brand} Refrigerator starts a cooling program.");
+        }
+
+        public override void TurnOff()
+        {
+            base.TurnOff();
+            Console.WriteLine($"{Brand} Refrigerator Stopped cooling program");
         }
     }
 }

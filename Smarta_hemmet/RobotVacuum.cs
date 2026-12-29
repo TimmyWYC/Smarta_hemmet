@@ -1,30 +1,28 @@
 ﻿namespace Smarta_hemmet
 {
-    internal class RobotVacuum
+    internal class RobotVacuum : Appliance
     {
-        private string brand;
-        private int batteryLevel;
-        private decimal energyConsumption = 0.4m;
-
-        public RobotVacuum(string brand, int batteryLevel)
+        public decimal CapacityKg { get; }
+        public RobotVacuum(string brand, string room, decimal capacityKg)
+            : base(brand, room)
         {
-            this.brand = brand;
-            this.batteryLevel = batteryLevel;
+            CapacityKg = capacityKg;
+        }
+        public override double GetDailyEnergyUsage()
+        {
+            return (double)CapacityKg;
         }
 
-        public void PrintCleaningEnergy()
+        public override void TurnOn()
         {
-            Console.WriteLine("RobotVacuum: PrintCleaningEnergy");
+            base.TurnOn();
+            Console.WriteLine($"{Brand} RobotVacuum starts a cleaning program.");
         }
 
-        public void StartCleaning()
+        public override void TurnOff()
         {
-            Console.WriteLine("RobotVacuum: StartCleaning");
-        }
-
-        public void StopCleaning()
-        {
-            Console.WriteLine("RobotVacuum: StopCleaning");
+            base.TurnOff();
+            Console.WriteLine($"{Brand} RobotVacuum Stopped cleaning program");
         }
     }
 }
